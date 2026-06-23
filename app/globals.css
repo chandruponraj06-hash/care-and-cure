@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --medical-blue: #0F4C81;
+  --soft-blue: #EAF4FF;
+  --dark-gray: #222222;
+  --light-gray: #F7F9FC;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-inter);
+  color: var(--dark-gray);
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-medical-blue;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-600 text-dark-gray leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-mid-gray text-base md:text-lg leading-relaxed max-w-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-medical-blue text-white px-6 py-3 rounded-sm font-medium text-sm tracking-wide transition-all duration-300 hover:bg-medical-blue-dark hover:shadow-card-hover;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border border-medical-blue text-medical-blue px-6 py-3 rounded-sm font-medium text-sm tracking-wide transition-all duration-300 hover:bg-soft-blue;
+  }
+
+  .card {
+    @apply bg-white rounded-sm shadow-card border border-border-gray/50 transition-all duration-300 hover:shadow-card-hover;
+  }
+}
+
+@layer utilities {
+  .font-600 {
+    font-weight: 600;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f9fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0F4C81;
+  border-radius: 3px;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #0F4C81;
+  outline-offset: 2px;
+}
+
+/* WhatsApp green */
+.whatsapp-btn {
+  background-color: #25D366;
+  color: white;
+}
+
+.whatsapp-btn:hover {
+  background-color: #1da851;
+}
